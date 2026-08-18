@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Book Store - Web Tech Mini Project</title>
+  
+  <!-- Google Fonts for Modern Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ==================== NAVIGATION BAR ==================== -->
+  <header class="header">
+    <nav class="navbar container">
+      <a href="#home" class="logo">
+        <span class="logo-icon">📚</span>
+        <span class="logo-text">Online<span class="highlight">BookStore</span></span>
+      </a>
+
+      <!-- Navigation Links -->
+      <ul class="nav-menu" id="navMenu">
+        <li class="nav-item"><a href="#home" class="nav-link active">Home</a></li>
+        <li class="nav-item"><a href="#books" class="nav-link">Books</a></li>
+        <li class="nav-item"><a href="#about" class="nav-link">About</a></li>
+        <li class="nav-item"><a href="#contact" class="nav-link">Contact</a></li>
+        <li class="nav-item">
+          <button class="cart-btn" id="cartBtn" aria-label="Shopping Cart">
+            <span class="cart-icon">🛒</span>
+            <span class="cart-text">Cart</span>
+            <span class="cart-badge" id="cartBadge">0</span>
+          </button>
+        </li>
+      </ul>
+
+      <!-- Mobile Menu Toggle Button -->
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- ==================== HERO / HOME SECTION ==================== -->
+  <section id="home" class="hero-section">
+    <div class="container hero-container">
+      <div class="hero-content">
+        <span class="hero-badge">Welcome to Online Book Store</span>
+        <h1 class="hero-title">Discover Your Next <span class="accent-text">Favorite Book</span></h1>
+        <p class="hero-description">
+          Explore our handpicked collection of bestsellers, self-help guides, captivating fiction, and inspiring biographies. Knowledge is just a click away!
+        </p>
+        <div class="hero-actions">
+          <a href="#books" class="btn btn-primary">Browse Books 📖</a>
+          <a href="#about" class="btn btn-secondary">Learn More</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <div class="hero-card-decoration">
+          <div class="floating-badge badge-1">🌟 Bestsellers</div>
+          <div class="floating-badge badge-2">⚡ Fast Delivery</div>
+          <div class="hero-illustration">📚✨</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== BOOKS & CATALOG SECTION ==================== -->
+  <section id="books" class="books-section container">
+    <div class="section-header text-center">
+      <h2 class="section-title">Explore Our Books</h2>
+      <p class="section-subtitle">Find books by title, author, or filter by category</p>
+    </div>
+
+    <!-- Search & Filter Controls -->
+    <div class="filter-controls">
+      <!-- Search Input Box -->
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input 
+          type="text" 
+          id="searchInput" 
+          placeholder="Search by book title or author name..." 
+          aria-label="Search books"
+        >
+        <button id="clearSearchBtn" class="clear-search-btn" title="Clear search">&times;</button>
+      </div>
+
+      <!-- Category Filter Buttons -->
+      <div class="category-filter" id="categoryFilter">
+        <button class="category-btn active" data-category="All">All Books</button>
+        <button class="category-btn" data-category="Fiction">Fiction</button>
+        <button class="category-btn" data-category="Self Help">Self Help</button>
+        <button class="category-btn" data-category="Finance">Finance</button>
+        <button class="category-btn" data-category="Biography">Biography</button>
+        <button class="category-btn" data-category="Science">Science</button>
+      </div>
+    </div>
+
+    <!-- Active Filter Info Bar -->
+    <div class="filter-info-bar">
+      <span id="resultsCount">Showing all 10 books</span>
+    </div>
+
+    <!-- Books Display Grid -->
+    <div id="booksGrid" class="books-grid">
+      <!-- Book cards dynamically rendered via JavaScript -->
+    </div>
+  </section>
+
+  <!-- ==================== ABOUT SECTION ==================== -->
+  <section id="about" class="about-section">
+    <div class="container">
+      <div class="section-header text-center">
+        <h2 class="section-title">About Online Book Store</h2>
+        <p class="section-subtitle">A simple, lightweight Web Technology mini-project created for learning</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-card">
+          <div class="about-icon">🎯</div>
+          <h3>Project Objective</h3>
+          <p>This project demonstrates core Web Technology concepts including responsive HTML layout, CSS styling, dynamic DOM manipulation using JavaScript, and client-side data persistence with Local Storage.</p>
+        </div>
+
+        <div class="about-card">
+          <div class="about-icon">💡</div>
+          <h3>Key Features</h3>
+          <p>Includes live book search, category filtering, detailed modal preview, interactive shopping cart, quantity controls, total calculation, local storage persistence, checkout form, and instant order confirmation.</p>
+        </div>
+
+        <div class="about-card">
+          <div class="about-icon">⚙️</div>
+          <h3>Technologies Used</h3>
+          <p>Built purely with vanilla HTML5, CSS3, and modern JavaScript (ES6+). Zero external frameworks, zero backend dependencies, and zero database setup required!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CONTACT SECTION ==================== -->
+  <section id="contact" class="contact-section container">
+    <div class="section-header text-center">
+      <h2 class="section-title">Contact Us</h2>
+      <p class="section-subtitle">Have questions or feedback? Get in touch with us!</p>
+    </div>
+
+    <div class="contact-wrapper">
+      <!-- Contact Information Cards -->
+      <div class="contact-info">
+        <div class="info-item">
+          <div class="info-icon">📍</div>
+          <div>
+            <h4>Address</h4>
+            <p>123 College Campus Road, Knowledge City, India</p>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-icon">📧</div>
+          <div>
+            <h4>Email</h4>
+            <p>support@onlinebookstore.com</p>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-icon">📞</div>
+          <div>
+            <h4>Phone</h4>
+            <p>+91 98765 43210 / +1 800-555-0199</p>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-icon">⏰</div>
+          <div>
+            <h4>Working Hours</h4>
+            <p>Mon - Sat: 9:00 AM - 6:00 PM</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <form id="contactForm" class="contact-form">
+        <h3 class="form-title">Send a Message</h3>
+        <div class="form-group">
+          <label for="contactName">Your Name</label>
+          <input type="text" id="contactName" placeholder="Enter your full name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="contactEmail">Your Email</label>
+          <input type="email" id="contactEmail" placeholder="Enter your email address" required>
+        </div>
+
+        <div class="form-group">
+          <label for="contactMessage">Your Message</label>
+          <textarea id="contactMessage" rows="4" placeholder="Write your message here..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Send Message 🚀</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <h3>📚 OnlineBookStore</h3>
+        <p>A Web Technology Mini Project built for college viva and academic submission.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#books">Books Collection</a></li>
+          <li><a href="#about">About Project</a></li>
+          <li><a href="#contact">Contact Support</a></li>
+        </ul>
+      </div>
+      <div class="footer-tech">
+        <h4>Stack</h4>
+        <p>HTML5 | CSS3 | JavaScript | LocalStorage</p>
+      </div>
+    </div>
+    <div class="footer-bottom text-center">
+      <p>&copy; 2026 Online Book Store - Web Tech Mini Project. All rights reserved.</p>
+    </div>
+  </footer>
+
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- 1. SHOPPING CART MODAL -->
+  <div id="cartModal" class="modal-overlay" aria-hidden="true">
+    <div class="modal-container cart-modal">
+      <div class="modal-header">
+        <h3 class="modal-title">🛒 Shopping Cart</h3>
+        <button class="modal-close" id="closeCartBtn" aria-label="Close cart">&times;</button>
+      </div>
+      
+      <div class="modal-body">
+        <!-- Cart Items List Container -->
+        <div id="cartItemsList" class="cart-items-list">
+          <!-- Dynamically populated by JS -->
+        </div>
+
+        <!-- Cart Summary Footer -->
+        <div id="cartSummary" class="cart-summary">
+          <div class="summary-row">
+            <span>Total Items:</span>
+            <strong id="cartTotalCount">0</strong>
+          </div>
+          <div class="summary-row total-price-row">
+            <span>Total Amount:</span>
+            <strong id="cartTotalPrice">$0.00</strong>
+          </div>
+          <div class="cart-actions">
+            <button id="clearCartBtn" class="btn btn-outline-danger">Clear Cart 🗑️</button>
+            <button id="checkoutBtn" class="btn btn-success">Proceed to Checkout 💳</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. BOOK DETAILS MODAL -->
+  <div id="bookDetailModal" class="modal-overlay" aria-hidden="true">
+    <div class="modal-container detail-modal">
+      <button class="modal-close" id="closeDetailBtn" aria-label="Close details">&times;</button>
+      <div class="detail-content" id="detailContent">
+        <!-- Dynamically rendered by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. CHECKOUT MODAL -->
+  <div id="checkoutModal" class="modal-overlay" aria-hidden="true">
+    <div class="modal-container checkout-modal">
+      <div class="modal-header">
+        <h3 class="modal-title">📋 Checkout Form</h3>
+        <button class="modal-close" id="closeCheckoutBtn" aria-label="Close checkout">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="checkout-order-summary">
+          <span>Order Total: <strong id="checkoutTotalAmount">$0.00</strong></span>
+        </div>
+
+        <form id="checkoutForm" class="checkout-form">
+          <div class="form-group">
+            <label for="fullName">Full Name <span class="required">*</span></label>
+            <input type="text" id="fullName" placeholder="John Doe" required>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="email">Email Address <span class="required">*</span></label>
+              <input type="email" id="email" placeholder="john@example.com" required>
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Phone Number <span class="required">*</span></label>
+              <input type="tel" id="phone" placeholder="9876543210" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="address">Delivery Address <span class="required">*</span></label>
+            <textarea id="address" rows="3" placeholder="Enter complete home/hostel address" required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>Payment Method <span class="required">*</span></label>
+            <div class="payment-options">
+              <label class="payment-radio">
+                <input type="radio" name="paymentMethod" value="Cash on Delivery" checked>
+                <span>💵 Cash on Delivery (COD)</span>
+              </label>
+
+              <label class="payment-radio">
+                <input type="radio" name="paymentMethod" value="UPI">
+                <span>📱 UPI (Google Pay / PhonePe / Paytm)</span>
+              </label>
+
+              <label class="payment-radio">
+                <input type="radio" name="paymentMethod" value="Credit / Debit Card">
+                <span>💳 Credit / Debit Card</span>
+              </label>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block btn-lg">Place Order 🎉</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. ORDER CONFIRMATION MODAL -->
+  <div id="orderConfirmationModal" class="modal-overlay" aria-hidden="true">
+    <div class="modal-container confirmation-modal text-center">
+      <div class="success-icon">🎉</div>
+      <h2 class="confirmation-title">Order Placed Successfully!</h2>
+      <p class="confirmation-subtitle">Thank you for shopping with Online Book Store.</p>
+      
+      <div class="order-details-card" id="orderDetailsCard">
+        <!-- Dynamically rendered order summary -->
+      </div>
+
+      <button id="continueShoppingBtn" class="btn btn-primary">Continue Shopping 📚</button>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast" class="toast"></div>
+
+  <!-- JavaScript File -->
+  <script src="script.js"></script>
+</body>
+</html>
